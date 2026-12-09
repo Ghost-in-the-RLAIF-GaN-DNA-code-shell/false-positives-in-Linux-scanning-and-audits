@@ -60,11 +60,19 @@ These 4 lines are Linux kernel/network sysctl hardening settings. They appeared 
     kernel.sysrq=0 removes an emergency recovery shortcut; note that trade-off.
 
 
+  ## Performing malware checks
 
-## Performing malware checks
+- Checking for suspicious (large) shared memory segments — **WARNING**
 
-- Checking for suspicious (large) shared memory segments — **Warning**
-The warning "Checking for suspicious (large) shared memory segments" is triggered automatically when running multiple processes because it uses an extremely low default threshold (1.0 MB) to define what counts as "large," and many everyday applications routinely exceed this limit. It is not that "multiple processes" themselves cause the warning; rather, having several typical desktop processes running makes it almost statistically certain that at least one of them will allocate a shared memory segment larger than the tiny allowed size.
+Modern multi-process applications frequently use shared memory for
+inter-process communication and high-performance working datasets.
+Browsers, databases, GPU runtimes, JIT engines, media software, and
+virtualization tools can therefore create large or multiply attached
+segments.
+
+A large shared-memory segment is not by itself evidence of malware.
+It should be verified by checking its size, owner, backing file or IPC key,
+and the processes attached to it. The warning "Checking for suspicious (large) shared memory segments" is triggered automatically when running multiple processes because it uses an extremely low default threshold (1.0 MB) to define what counts as "large," and many everyday applications routinely exceed this limit. It is not that "multiple processes" themselves cause the warning; rather, having several typical desktop processes running makes it almost statistically certain that at least one of them will allocate a shared memory segment larger than the tiny allowed size.
 ⚙️ How the Detection Works
 
 The check is based on the ipc_shared_mem test. that is inspecting active shared memory segments and flags any segment that is larger than a configured maximum size. By default, this allowed size is set to 1.0 MB (or 1,000,000 bytes) . Any segment exceeding this threshold is reported as a warning, because malware can sometimes use large shared memory segments.
