@@ -1,5 +1,5 @@
 # A repository for documenting false positives in Linux security scanning and audits.
-The following are showing up in every Debian release, distribution and flavor, therefore I believe that they are false positives after carefully verification of each:
+The following are showing up in every Debian release, distribution and flavor,and as far as I remember also any Fedora of redhat, therefore I believe that they are false positives after carefully verification of each:
 
 ## Hard limits in `/etc/security/limits.conf`
 
@@ -83,8 +83,32 @@ Searching for suspicious files and directories — **WARNING**
 
 ## Network interface checking
 
-**If you are connected to the Internet you would always have:**
+**If your network interface is up you would always have:**
 
 - Checking `sniffer` — **WARNING**
 
 **WARNING:** Output from `ifpromisc`:
+
+
+**The rest is Debian only specific, because it uses dpkg**
+Let's decode the M5?????? part. The string is nine characters, and each position reports on a specific attribute of the file.
+
+    Position 1 (?): Could not check. This test is not currently supported.
+
+    Position 2 (M): Mode has changed (e.g., file permissions or type).
+
+    Position 3 (5): MD5 checksum has changed, meaning the file's content is different.
+
+    Positions 4-9 (??????): These checks for the file's device numbers, symlink target, owner, group, and modification time have either passed (.) or were not performed (?).
+
+The c after the nine-character string indicates that this is a configuration file (c). This is helpful because configuration files are expected to change. I.e. ?M5?????? c /etc/dpkg/origins/default
+
+    Likely benign / false positive.
+
+    It indicates a changed mode and MD5 for a configuration file/symlink.
+
+    /etc/dpkg/origins/default is a symlink; the target is commonly updated by package/system upgrades. Not inherently a security issue.
+
+ ??5?????? c /etc/ssh/ssh_config
+etc.
+While debsums do not have a false positive as far as I know and yes Debian would probably always use md5, why ? Because if a hash function is broken it does not stop working because it is not a cryptographic algorithm, ... never ending debates ... . Speaking of which: the /etc/cryptsetup-initramfs/conf-hook is always different in OffSec's Community Projects releases and their forks !
