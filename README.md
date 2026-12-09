@@ -1,4 +1,5 @@
-# false-positives-in-Linux-scanning-and-audits A repository for documenting false positives in Linux security scanning and audits. The following are showing up in every Debian release, distribution and flavor, therefore I believe that they are false positives after carefully verification of each:
+# false-positives-in-Linux-scanning-and-audits A repository for documenting false positives in Linux security scanning and audits.
+The following are showing up in every Debian release, distribution and flavor, therefore I believe that they are false positives after carefully verification of each:
 
 ## Hard limits in `/etc/security/limits.conf`
 
