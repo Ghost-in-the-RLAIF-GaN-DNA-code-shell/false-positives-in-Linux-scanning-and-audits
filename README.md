@@ -36,12 +36,26 @@ Hardened homes are often restricted to their owner or a trusted group. A scanner
 - Permissions of home directories — **WARNING**
 
 ## Kernel hardening
-
 Sysctl checks marked **DIFFERENT**:
 
 - Not false positives in the malware sense.
 - They mean the running kernel/network settings differ from a hardening baseline.
 - They indicate weaker-than-expected configuration, not necessarily compromise.
+These 4 lines are Linux kernel/network sysctl hardening settings. They appeared identically in both scan lists, marked [ DIFFERENT ], meaning the running system’s current values do not match the expected hardened values. They are not firewall prerequisites and not malware indicators; they are configuration-baseline deviations.
+
+
+
+Important repo notes
+
+    These are hardening baseline entries, not mandatory firewall settings.
+
+    kernel.yama.ptrace_scope should be pinned to one value in the repo; 1 is the least disruptive common choice.
+
+    kernel.unprivileged_bpf_disabled=1 and net.core.bpf_jit_harden=2 can affect performance/tooling, so document that in the commit or README.
+
+    kernel.sysrq=0 removes an emergency recovery shortcut; note that trade-off.
+
+    The AI should not push secrets, machine-specific values, or unrelated sysctl changes.
 
 ## Performing malware checks
 
@@ -58,7 +72,7 @@ Searching for suspicious files and directories — **WARNING**
 
 **WARNING:** The following suspicious files and directories were found:
 
-- `/usr/lib/hashcat/modules/.gitkeep` — [From Debian package:...]
+- `/usr/lib/.../modules/...` — [From Debian package:...]
 
 ## Network interface checking
 
