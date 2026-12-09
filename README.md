@@ -53,8 +53,6 @@ These 4 lines are Linux kernel/network sysctl hardening settings. They appeared 
 | `net.core.bpf_jit_harden` | `2` | Enables the strongest BPF JIT hardening, including constant blinding. | Adds CPU overhead to BPF-heavy workloads. |
 
 
-    These are hardening baseline entries, not mandatory firewall settings.
-
     kernel.yama.ptrace_scope should be pinned to one value in the repo; 1 is the least disruptive common choice.
 
     kernel.unprivileged_bpf_disabled=1 and net.core.bpf_jit_harden=2 can affect performance/tooling, so document that in the commit or README.
@@ -66,6 +64,10 @@ These 4 lines are Linux kernel/network sysctl hardening settings. They appeared 
 ## Performing malware checks
 
 - Checking for suspicious (large) shared memory segments — **Warning**
+The warning "Checking for suspicious (large) shared memory segments" is triggered automatically when running multiple processes because it uses an extremely low default threshold (1.0 MB) to define what counts as "large," and many everyday applications routinely exceed this limit. It is not that "multiple processes" themselves cause the warning; rather, having several typical desktop processes running makes it almost statistically certain that at least one of them will allocate a shared memory segment larger than the tiny allowed size.
+⚙️ How the Detection Works
+
+The check is based on the ipc_shared_mem test. that is inspecting active shared memory segments and flags any segment that is larger than a configured maximum size. By default, this allowed size is set to 1.0 MB (or 1,000,000 bytes) . Any segment exceeding this threshold is reported as a warning, because malware can sometimes use large shared memory segments.
 
 ## Performing filesystem checks
 
