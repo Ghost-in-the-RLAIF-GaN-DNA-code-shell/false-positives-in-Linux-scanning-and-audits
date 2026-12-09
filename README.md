@@ -57,7 +57,7 @@ Searching for suspicious files and dirs...                  WARNING
 WARNING: The following suspicious files and directories were found:
 /usr/lib/hashcat/modules/.gitkeep [From Debian package:...]
 
-If you are connected to the Internet you would always have:
+# If you are connected to the Internet you would always have:
 Checking `sniffer'...                                       WARNING
 
 WARNING: Output from ifpromisc:
