@@ -1,10 +1,4 @@
-# false-positives-in-Linux-scanning-and-audits
-
-A repository for documenting false positives in Linux security scanning and audits.
-
-This will take some time because I just closed my bash CLI and need to start again from scratch.
-
-The following are showing up in every Debian release, distribution and flavor, therefore I believe that they are false positives after carefully verification of each:
+# false-positives-in-Linux-scanning-and-audits A repository for documenting false positives in Linux security scanning and audits. The following are showing up in every Debian release, distribution and flavor, therefore I believe that they are false positives after carefully verification of each:
 
 ## Hard limits in `/etc/security/limits.conf`
 
@@ -23,7 +17,7 @@ This directory is normally used for sudo configuration snippets. A warning may r
 
 - Locked accounts — **FOUND**
 
-CUPS normally runs under a dedicated system account (often named `cups` or `lp`) so the printing service can access its spool files without running as root. That account is intended for service use, not interactive human login; it is commonly locked or configured with a non-login shell. A scanner may flag the locked account as a problem, or warn about spool ownership and permissions, even though these can be appropriate for an isolated service account and its queue files. Verify the account is actually used by the CUPS service, has no interactive login path, and that spool access is limited to the service and authorized administrators. Treat the finding as a false positive only when those checks match your distribution’s configuration and policy.
+CUPS normally runs under a dedicated system account (often named `cups` or `lp`) so the printing service can access its spool files without running as root. That account is intended for service use, not interactive human login; it is commonly locked or configured with a non-login shell. A scanner may flag the locked account as a problem, or warn about spool ownership and permissions, even though these can be appropriate for an isolated service account and its queue files.
 
 ## Printers and spools
 
