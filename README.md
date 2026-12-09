@@ -38,7 +38,6 @@ Hardened homes are often restricted to their owner or a trusted group. A scanner
 ## Kernel hardening
 Sysctl checks marked **DIFFERENT**:
 
-- Not false positives in the malware sense.
 - They mean the running kernel/network settings differ from a hardening baseline.
 - They indicate weaker-than-expected configuration, not necessarily compromise.
 These 4 lines are Linux kernel/network sysctl hardening settings. They appeared identically in both scan lists, marked [ DIFFERENT ], meaning the running system’s current values do not match the expected hardened values. They are not firewall prerequisites and not malware indicators; they are configuration-baseline deviations.
@@ -66,15 +65,12 @@ These 4 lines are Linux kernel/network sysctl hardening settings. They appeared 
 
 Modern multi-process applications frequently use shared memory for
 inter-process communication and high-performance working datasets.
-Browsers, databases, GPU runtimes, JIT engines, media software, and
+Browsers, databases, GPU runtimes, JIT engines, media software, and the 
 virtualization tools can therefore create large or multiply attached
-segments.
+segments. Modern applications commonly use memory-mapped shared regions or POSIX System V IPC for fast inter-process communication and large working datasets. 
 
-A large shared-memory segment is not by itself evidence of malware.
-It should be verified by checking its size, owner, backing file or IPC key,
-and the processes attached to it. The warning "Checking for suspicious (large) shared memory segments" is triggered automatically when running multiple processes because it uses an extremely low default threshold (1.0 MB) to define what counts as "large," and many everyday applications routinely exceed this limit. It is not that "multiple processes" themselves cause the warning; rather, having several typical desktop processes running makes it almost statistically certain that at least one of them will allocate a shared memory segment larger than the tiny allowed size.
+A large shared-memory segment is not by itself evidence of malware. The warning "Checking for suspicious (large) shared memory segments" is triggered automatically when running multiple processes because it uses an extremely low default threshold (1.0 MB) to define what counts as "large," and many everyday applications routinely exceed this limit. It is not that "multiple processes" themselves cause the warning; rather, having several typical desktop processes running makes it almost statistically certain that at least one of them will allocate a shared memory segment larger than the tiny allowed size.
 ⚙️ How the Detection Works
-
 The check is based on the ipc_shared_mem test. that is inspecting active shared memory segments and flags any segment that is larger than a configured maximum size. By default, this allowed size is set to 1.0 MB (or 1,000,000 bytes) . Any segment exceeding this threshold is reported as a warning, because malware can sometimes use large shared memory segments.
 
 ## Performing filesystem checks
