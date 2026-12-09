@@ -45,7 +45,13 @@ These 4 lines are Linux kernel/network sysctl hardening settings. They appeared 
 
 
 
-Important repo notes
+| Setting | Expected | What it does | Caveat |
+|---|---|---|---|
+| `kernel.sysrq` | `0` | Disables the Magic SysRq key entirely. | Removes emergency `Alt+SysRq+REISUB` recovery/debugging. |
+| `kernel.unprivileged_bpf_disabled` | `1` | Disables unprivileged eBPF. | May affect unprivileged eBPF-based tracing and networking tools. |
+| `kernel.yama.ptrace_scope` | `1`, `2`, or `3` | Restricts ptrace debugging and process inspection. | `1` allows only descendants; `2` and `3` are increasingly restrictive and can break `gdb -p` workflows for non-root users. |
+| `net.core.bpf_jit_harden` | `2` | Enables the strongest BPF JIT hardening, including constant blinding. | Adds CPU overhead to BPF-heavy workloads. |
+
 
     These are hardening baseline entries, not mandatory firewall settings.
 
@@ -55,7 +61,7 @@ Important repo notes
 
     kernel.sysrq=0 removes an emergency recovery shortcut; note that trade-off.
 
-    The AI should not push secrets, machine-specific values, or unrelated sysctl changes.
+
 
 ## Performing malware checks
 
