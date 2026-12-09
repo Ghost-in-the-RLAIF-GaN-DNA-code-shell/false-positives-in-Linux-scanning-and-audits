@@ -111,4 +111,4 @@ The c after the nine-character string indicates that this is a configuration fil
 
  ??5?????? c /etc/ssh/ssh_config
 etc.
-While debsums do not have a false positive as far as I know and yes Debian would probably always use md5, why ? Because if a hash function is broken it does not stop working because it is not a cryptographic algorithm,...😮‍💨⏳never ending debates🫩. Speaking of which: the /etc/cryptsetup-initramfs/conf-hook is always different in OffSec's Community Projects releases and their forks !
+While debsums do not have a false positive as far as I know and yes Debian would probably always use md5, why ? Because if a hash function is broken it does not stop working because it is not a cryptographic algorithm,😮‍💨never ending debates⏳somehow the you just have to enum all collisions argument failed🫩. Speaking of which: the /etc/cryptsetup-initramfs/conf-hook is always different in OffSec's Community Projects releases and their forks !
